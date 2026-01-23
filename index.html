@@ -1,34 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Surveillance Monitor</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surveillance System</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">
-    <div id="video-area">
-      <div id="video-wrapper">
-        <video id="video" autoplay playsinline muted></video>
-        <canvas id="overlay"></canvas>
-        <div id="status-bar">
-          <span id="camera-status">Camera: connecting…</span>
-          <span id="view-count">Active subjects: 0</span>
-        </div>
+  <div class="container">
+    <header>
+      <h1>Surveillance Monitor</h1>
+      <div class="stats">
+        <span class="stat">Active Subjects: <strong id="activeCount">0</strong></span>
+        <span class="stat">Total Detected: <strong id="totalCount">0</strong></span>
       </div>
+    </header>
+
+    <div class="video-container">
+      <video id="videoFeed" autoplay muted loop></video>
+      <canvas id="detectionCanvas"></canvas>
     </div>
 
-    <div id="log-area">
-      <div id="log-header">
-        <span>Event Log</span>
-        <span id="clock"></span>
+    <div class="log-container">
+      <div class="log-header">
+        <h2>Event Log</h2>
+        <button id="clearLog">Clear</button>
       </div>
-      <div id="log-list"></div>
+      <div id="eventLog"></div>
     </div>
   </div>
 
-  <script type="module" src="./main.js"></script>
+  <script type="module" src="main.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
